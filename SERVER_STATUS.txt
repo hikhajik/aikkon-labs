@@ -1,0 +1,17 @@
+NeuroStack AI — server status (2026-05-31)
+
+Status: DOWN — nothing listening on port 3000
+HTTP: Connection refused (browser: chrome-error://chromewebdata/)
+
+Workspace: C:\Users\karim\neurostack-ai (agent root moved)
+Dependencies: node_modules present
+
+Agent could not run npm run dev — Windows sandbox policy
+'workspace_readwrite' is not supported. Use insecure_none or start manually:
+
+  cd C:\Users\karim\neurostack-ai
+  npm run dev
+
+Or: powershell -ExecutionPolicy Bypass -File .\scripts\start-dev.ps1
+
+After the server shows "Ready" on http://localhost:3000, open that URL in Cursor Glass/browser.

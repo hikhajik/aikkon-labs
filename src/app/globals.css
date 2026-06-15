@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: #050816;
+  --primary: #7c3aed;
+  --secondary: #06b6d4;
+  --accent: #22c55e;
+  --foreground: #ffffff;
+  --muted: #94a3b8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary via-secondary to-accent;
+  }
+
+  .glass {
+    @apply bg-white/[0.04] backdrop-blur-xl border border-white/10;
+  }
+
+  .glass-strong {
+    @apply bg-white/[0.07] backdrop-blur-2xl border border-white/[0.12];
+  }
+
+  .gradient-border {
+    position: relative;
+    background: linear-gradient(#050816, #050816) padding-box,
+      linear-gradient(135deg, #7c3aed, #06b6d4, #22c55e) border-box;
+    border: 1px solid transparent;
+  }
+
+  .glow-primary {
+    box-shadow: 0 0 60px rgba(124, 58, 237, 0.25),
+      0 0 120px rgba(6, 182, 212, 0.1);
+  }
+
+  .section-padding {
+    @apply px-4 sm:px-6 lg:px-8 py-20 md:py-28;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050816;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7c3aed, #06b6d4);
+  border-radius: 4px;
+}
+
+::selection {
+  background: rgba(124, 58, 237, 0.4);
+  color: #ffffff;
+}
+
+@keyframes aikkon-orbit-spin {
+  from {
+    transform: rotate(0deg);
+    transform-origin: 24px 26px;
+  }
+  to {
+    transform: rotate(360deg);
+    transform-origin: 24px 26px;
+  }
+}
+
+.aikkon-orbit {
+  animation: aikkon-orbit-spin 8s linear infinite;
+}
+
+@keyframes aikkon-logo-pulse-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 6px rgba(124, 58, 237, 0.35));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(6, 182, 212, 0.45));
+  }
+}
+
+.aikkon-logo-pulse {
+  animation: aikkon-logo-pulse-glow 3s ease-in-out infinite;
+}
